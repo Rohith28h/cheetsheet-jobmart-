@@ -1,4 +1,4 @@
-import Icon from '../../../../components/AppIcon';
+import Icon from '../../../components/AppIcon';
 
 const StatsSection = () => {
   const stats = [

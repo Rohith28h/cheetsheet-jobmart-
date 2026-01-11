@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import Icon from '../../../../components/AppIcon';
+import Icon from '../../../components/AppIcon';
 
 const CategoryCard = ({ category }) => {
   const [isHovered, setIsHovered] = useState(false);
