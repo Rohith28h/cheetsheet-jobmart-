@@ -186,13 +186,7 @@ const HomeDashboard = () => {
       difficulty: "Intermediate",
       isNew: false
     },
-    {
-      id: 26,
-      name: "Unity Shader Graph",
-      description: "Visual shader creation, node-based workflows, and Unity graphics programming",
-      difficulty: "Advanced",
-      isNew: false
-    },
+   
     {
       id: 27,
       name: "Flask",

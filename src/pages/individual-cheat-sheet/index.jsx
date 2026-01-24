@@ -2,12 +2,11 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import NavigationHeader from '../../components/ui/NavigationHeader';
 import CodeBlock from './components/CodeBlock';
-import RelatedSheets from './components/RelatedSheets';
 import Icon from '../../components/AppIcon';
 import { cn } from '../../utils/cn';
 
 const IndividualCheatSheetPage = () => {
-  const { id } = useParams();
+  const { id,age } = useParams();
   const navigate = useNavigate();
   const [activeSection, setActiveSection] = useState('');
 
@@ -33,7 +32,7 @@ const IndividualCheatSheetPage = () => {
               subtitle: 'Basic Variables',
               description: 'Python uses dynamic typing - no need to declare variable types',
               code: `# Numbers
-age = 25
+const age = 25;
 price = 19.99
 complex_num = 3 + 4j
 
@@ -45,7 +44,6 @@ multiline = """This is a multiline string"""
 # Boolean
 is_active = True
 is_valid = False
-
 # None type
 result = None`,
               language: 'python'
@@ -7926,27 +7924,6 @@ LIMIT 10`,
                 </nav>
               </div>
 
-              {/* Quick Actions */}
-              <div className="bg-card border border-input rounded-lg p-4">
-                <h3 className="text-sm font-semibold text-foreground mb-3">Quick Actions</h3>
-                <div className="space-y-2">
-                  <button className="w-full flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground rounded transition-colors">
-                    <Icon name="Download" size={16} />
-                    Download PDF
-                  </button>
-                  <button className="w-full flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground rounded transition-colors">
-                    <Icon name="Share2" size={16} />
-                    Share
-                  </button>
-                  <button className="w-full flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground rounded transition-colors">
-                    <Icon name="Bookmark" size={16} />
-                    Bookmark
-                  </button>
-                </div>
-              </div>
-
-              {/* Related Sheets */}
-              <RelatedSheets currentCategory={sheet?.category} currentId={sheet?.id} />
             </div>
           </div>
         </div>
