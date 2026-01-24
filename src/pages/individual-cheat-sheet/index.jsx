@@ -1,13 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import NavigationHeader from '../../components/ui/NavigationHeader';
-import CodeBlock from './components/components/CodeBlock';
-import RelatedSheets from './components/components/RelatedSheets';
+import CodeBlock from './components/CodeBlock';
 import Icon from '../../components/AppIcon';
 import { cn } from '../../utils/cn';
 
 const IndividualCheatSheetPage = () => {
-  const { id } = useParams();
+  const { id,age } = useParams();
   const navigate = useNavigate();
   const [activeSection, setActiveSection] = useState('');
 
@@ -33,7 +32,7 @@ const IndividualCheatSheetPage = () => {
               subtitle: 'Basic Variables',
               description: 'Python uses dynamic typing - no need to declare variable types',
               code: `# Numbers
-age = 25
+const age = 25;
 price = 19.99
 complex_num = 3 + 4j
 
@@ -45,7 +44,6 @@ multiline = """This is a multiline string"""
 # Boolean
 is_active = True
 is_valid = False
-
 # None type
 result = None`,
               language: 'python'
@@ -806,7 +804,7 @@ person.age = 31;
 const user = {
   name: 'Bob',
   greet() {
-    return \`Hello, I'm \${this.name}\`;
+    return "Hello, I'm " + this.name;
   }
 };
 
@@ -857,19 +855,22 @@ const { address: { city } } = user;`,
               code: `// String interpolation
 const name = 'Alice';
 const age = 30;
-const message = \`Hello, I'm \${name} and I'm \${age} years old\`;
+// Template literal syntax: \`Hello, I'm \${name} and I'm \${age} years old\`
+const message = "Hello, I'm " + name + " and I'm " + age + " years old";
 
 // Multi-line strings
-const html = \`
-  <div>
-    <h1>\${name}</h1>
-    <p>Age: \${age}</p>
-  </div>
-\`;
+// Template literal syntax:
+// const html = \`
+//   <div>
+//     <h1>\${name}</h1>
+//     <p>Age: \${age}</p>
+//   </div>
+// \`;
 
 // Expression evaluation
 const price = 19.99;
-const total = \`Total: $\${(price * 1.1).toFixed(2)}\`;`,
+// Template literal: \`Total: $\${(price * 1.1).toFixed(2)}\`
+const total = "Total: $" + (price * 1.1).toFixed(2);`,
               language: 'javascript'
             },
             {
@@ -912,7 +913,7 @@ class Person {
   }
 
   greet() {
-    return \`Hello, I'm \${this.name}\`;
+    return "Hello, I'm " + this.name;
   }
 
   birthday() {
@@ -961,7 +962,7 @@ class Animal {
   }
 
   speak() {
-    return \`\${this.name} makes a sound\`;
+    return this.name + " makes a sound";
   }
 }
 
@@ -973,11 +974,11 @@ class Dog extends Animal {
   }
 
   speak() {
-    return \`\${this.name} says Woof!\`;
+    return this.name + " says Woof!";
   }
 
   getInfo() {
-    return \`\${this.name} is a \${this.breed}\`;
+    return this.name + " is a " + this.breed;
   }
 }
 
@@ -1626,7 +1627,7 @@ class Person {
 
   // Public method
   public greet(): string {
-    return \`Hello, I'm \${this.name}\`;
+    return "Hello, I'm " + this.name;
   }
 
   // Private method
@@ -1657,7 +1658,7 @@ class Animal {
   constructor(public name: string) {}
 
   move(distance: number = 0): void {
-    console.log(\`\${this.name} moved \${distance}m\`);
+    console.log(this.name + " moved " + distance + "m");
   }
 }
 
@@ -1708,7 +1709,7 @@ class Rectangle implements Drawable {
   constructor(public width: number, public height: number) {}
 
   draw(): void {
-    console.log(\`Drawing rectangle: \${this.width}x\${this.height}\`);
+    console.log("Drawing rectangle: " + this.width + "x" + this.height);
   }
 }`,
               language: 'typescript'
@@ -1740,9 +1741,9 @@ const subtract: MathOperation = (a, b) => a - b;
 // Optional parameters
 function greet(name: string, title?: string): string {
   if (title) {
-    return \`Hello, \${title} \${name}\`;
+    return "Hello, " + title + " " + name;
   }
-  return \`Hello, \${name}\`;
+  return "Hello, " + name;
 }
 
 // Default parameters
@@ -1771,13 +1772,13 @@ function format(value: string | number): string {
               description: 'Type annotations for asynchronous operations',
               code: `// Promise return type
 function fetchUser(id: number): Promise<User> {
-  return fetch(\`/api/users/\${id}\`)
+  return fetch("/api/users/" + id)
     .then(response => response.json());
 }
 
 // Async/await
 async function getUser(id: number): Promise<User> {
-  const response = await fetch(\`/api/users/\${id}\`);
+  const response = await fetch("/api/users/" + id);
   return response.json();
 }
 
@@ -1856,8 +1857,10 @@ type Required<T> = {
 };
 
 // Mapped type with key remapping
+// Mapped type with key remapping
+// TypeScript template literal type syntax: \`get\${Capitalize<string & K>}\`
 type Getters<T> = {
-  [K in keyof T as \`get\${Capitalize<string & K>}\`]: () => T[K];
+  [K in keyof T]: () => T[K];
 };
 
 type User = {
@@ -1869,7 +1872,8 @@ type UserGetters = Getters<User>;
 // { getName: () => string; getAge: () => number; }
 
 // Template literal types
-type EventName<T extends string> = \`on\${Capitalize<T>}\`;
+// Template literal type syntax: \`on\${Capitalize<T>}\`
+type EventName<T extends string> = string;
 type ClickEvent = EventName<"click">;  // "onClick"
 type ChangeEvent = EventName<"change">;  // "onChange"`,
               language: 'typescript'
@@ -2044,7 +2048,7 @@ function Counter() {
 // Run on every render
 function Example() {
   useEffect(() => {
-    document.title = \`Count: \${count}\`;
+    document.title = "Count: " + count;
   });
 }
 
@@ -2339,7 +2343,7 @@ app.delete('/users/:id', (req, res) => {
 
 // Start server
 app.listen(PORT, () => {
-  console.log(\`Server running on port \${PORT}\`);
+    console.log("Server running on port " + PORT);
 });`,
               language: 'javascript'
             },
@@ -2348,7 +2352,7 @@ app.listen(PORT, () => {
               description: 'Custom and third-party middleware',
               code: `// Custom middleware
 function logger(req, res, next) {
-  console.log(\`\${req.method} \${req.path}\`);
+  console.log(req.method + " " + req.path);
   next();
 }
 
@@ -4819,6 +4823,2937 @@ func main() {
           ]
         }
       ]
+    },
+    'html-css-basics': {
+      id: 'html-css-basics',
+      title: 'HTML & CSS3',
+      category: 'HTML & CSS3',
+      categoryColor: 'bg-purple-500/10 text-purple-600 border-purple-500/20',
+      description: 'Semantic HTML5 elements, CSS Grid, Flexbox, and responsive design techniques',
+      tags: ['HTML5', 'CSS3', 'Flexbox', 'Grid', 'Responsive'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Beginner',
+      views: 45230,
+      rating: 4.8,
+      sections: [
+        {
+          id: 'html-basics',
+          title: 'HTML5 Basics',
+          content: [
+            {
+              subtitle: 'Semantic HTML Elements',
+              description: 'Modern HTML5 semantic tags',
+              code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <article>
+            <h1>Article Title</h1>
+            <section>
+                <h2>Section Title</h2>
+                <p>Content here</p>
+            </section>
+        </article>
+        
+        <aside>
+            <h3>Sidebar</h3>
+            <p>Additional content</p>
+        </aside>
+    </main>
+    
+    <footer>
+        <p>&copy; 2026 Company</p>
+    </footer>
+</body>
+</html>`,
+              language: 'html'
+            },
+            {
+              subtitle: 'Forms & Input Types',
+              description: 'HTML5 form elements and validation',
+              code: `<form action="/submit" method="POST">
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required>
+    
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" minlength="8" required>
+    
+    <label for="date">Date:</label>
+    <input type="date" id="date" name="date">
+    
+    <label for="color">Color:</label>
+    <input type="color" id="color" name="color">
+    
+    <label for="range">Range:</label>
+    <input type="range" id="range" name="range" min="0" max="100">
+    
+    <label for="file">File:</label>
+    <input type="file" id="file" name="file" accept="image/*">
+    
+    <select name="country">
+        <option value="us">United States</option>
+        <option value="uk">United Kingdom</option>
+    </select>
+    
+    <textarea name="message" rows="4" cols="50"></textarea>
+    
+    <button type="submit">Submit</button>
+</form>`,
+              language: 'html'
+            }
+          ]
+        },
+        {
+          id: 'css-basics',
+          title: 'CSS3 Fundamentals',
+          content: [
+            {
+              subtitle: 'CSS Selectors & Properties',
+              description: 'Advanced selectors and CSS properties',
+              code: `/* Element selector */
+p { color: blue; }
+
+/* Class selector */
+.button { background: #007bff; }
+
+/* ID selector */
+#header { height: 60px; }
+
+/* Attribute selector */
+input[type="text"] { border: 1px solid #ccc; }
+
+/* Pseudo-classes */
+a:hover { color: red; }
+li:first-child { font-weight: bold; }
+tr:nth-child(even) { background: #f0f0f0; }
+
+/* Pseudo-elements */
+p::before { content: "→ "; }
+p::after { content: " ←"; }
+
+/* CSS Variables */
+:root {
+  --primary-color: #007bff;
+  --spacing: 20px;
+}
+
+.button {
+  background: var(--primary-color);
+  padding: var(--spacing);
+}`,
+              language: 'css'
+            },
+            {
+              subtitle: 'Flexbox Layout',
+              description: 'Flexible box layout system',
+              code: `.container {
+  display: flex;
+  flex-direction: row; /* row | column */
+  justify-content: space-between; /* flex-start | center | space-around */
+  align-items: center; /* flex-start | flex-end | stretch */
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.item {
+  flex: 1; /* flex-grow: 1, flex-shrink: 1, flex-basis: 0 */
+}
+
+.item-grow {
+  flex-grow: 2; /* Takes 2x space */
+}
+
+.item-fixed {
+  flex: 0 0 200px; /* Fixed width */
+}
+
+/* Center content */
+.center-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}`,
+              language: 'css'
+            },
+            {
+              subtitle: 'CSS Grid Layout',
+              description: 'Two-dimensional grid system',
+              code: `.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto;
+  gap: 20px;
+}
+
+/* Named grid areas */
+.layout {
+  display: grid;
+  grid-template-areas:
+    "header header header"
+    "sidebar main main"
+    "footer footer footer";
+  grid-template-columns: 200px 1fr 1fr;
+  gap: 10px;
+}
+
+.header { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main { grid-area: main; }
+.footer { grid-area: footer; }
+
+/* Responsive grid */
+.responsive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}`,
+              language: 'css'
+            },
+            {
+              subtitle: 'Responsive Design',
+              description: 'Media queries and mobile-first approach',
+              code: `/* Mobile first */
+.container {
+  padding: 10px;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .container {
+    padding: 20px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .container {
+    max-width: 960px;
+  }
+}
+
+/* Large desktop */
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1200px;
+  }
+}
+
+/* Orientation */
+@media (orientation: landscape) {
+  .container {
+    flex-direction: row;
+  }
+}`,
+              language: 'css'
+            }
+          ]
+        }
+      ]
+    },
+    'html-canvas-basics': {
+      id: 'html-canvas-basics',
+      title: 'HTML Canvas',
+      category: 'HTML Canvas',
+      categoryColor: 'bg-orange-500/10 text-orange-600 border-orange-500/20',
+      description: 'Canvas API for 2D graphics, animations, and interactive visualizations',
+      tags: ['Canvas', '2D Graphics', 'Animations', 'Drawing'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Advanced',
+      views: 15200,
+      rating: 4.6,
+      sections: [
+        {
+          id: 'canvas-basics',
+          title: 'Canvas Basics',
+          content: [
+            {
+              subtitle: 'Setting Up Canvas',
+              description: 'Initialize canvas and get 2D context',
+              code: `<canvas id="myCanvas" width="800" height="600"></canvas>
+
+<script>
+const canvas = document.getElementById('myCanvas');
+const ctx = canvas.getContext('2d');
+
+// Set canvas size dynamically
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+// Get canvas dimensions
+const width = canvas.width;
+const height = canvas.height;
+</script>`,
+              language: 'javascript'
+            },
+            {
+              subtitle: 'Drawing Shapes',
+              description: 'Draw rectangles, circles, and paths',
+              code: `const ctx = canvas.getContext('2d');
+
+// Rectangle
+ctx.fillStyle = 'blue';
+ctx.fillRect(10, 10, 100, 50);
+
+ctx.strokeStyle = 'red';
+ctx.lineWidth = 2;
+ctx.strokeRect(120, 10, 100, 50);
+
+// Circle/Arc
+ctx.beginPath();
+ctx.arc(200, 200, 50, 0, Math.PI * 2);
+ctx.fillStyle = 'green';
+ctx.fill();
+ctx.stroke();
+
+// Path
+ctx.beginPath();
+ctx.moveTo(50, 50);
+ctx.lineTo(150, 50);
+ctx.lineTo(100, 150);
+ctx.closePath();
+ctx.fillStyle = 'purple';
+ctx.fill();
+ctx.stroke();`,
+              language: 'javascript'
+            },
+            {
+              subtitle: 'Text & Images',
+              description: 'Render text and images on canvas',
+              code: `const ctx = canvas.getContext('2d');
+
+// Text
+ctx.font = '30px Arial';
+ctx.fillStyle = 'black';
+ctx.fillText('Hello Canvas', 10, 50);
+
+ctx.strokeStyle = 'blue';
+ctx.strokeText('Outlined Text', 10, 100);
+
+// Text alignment
+ctx.textAlign = 'center';
+ctx.textBaseline = 'middle';
+ctx.fillText('Centered', canvas.width / 2, canvas.height / 2);
+
+// Images
+const img = new Image();
+img.onload = function() {
+  ctx.drawImage(img, 0, 0);
+  // Draw scaled
+  ctx.drawImage(img, 100, 100, 200, 200);
+  // Draw cropped
+  ctx.drawImage(img, 50, 50, 100, 100, 0, 0, 200, 200);
+};
+img.src = 'image.png';`,
+              language: 'javascript'
+            },
+            {
+              subtitle: 'Animations',
+              description: 'Create smooth animations with requestAnimationFrame',
+              code: `let x = 0;
+let y = 0;
+let dx = 2;
+let dy = 2;
+
+function animate() {
+  // Clear canvas
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  
+  // Update position
+  x += dx;
+  y += dy;
+  
+  // Bounce off walls
+  if (x + 50 > canvas.width || x < 0) dx = -dx;
+  if (y + 50 > canvas.height || y < 0) dy = -dy;
+  
+  // Draw
+  ctx.fillStyle = 'blue';
+  ctx.fillRect(x, y, 50, 50);
+  
+  // Continue animation
+  requestAnimationFrame(animate);
+}
+
+animate();`,
+              language: 'javascript'
+            }
+          ]
+        }
+      ]
+    },
+    'php-basics': {
+      id: 'php-basics',
+      title: 'PHP Fundamentals',
+      category: 'PHP',
+      categoryColor: 'bg-indigo-500/10 text-indigo-600 border-indigo-500/20',
+      description: 'PHP syntax, functions, OOP, and Laravel framework basics',
+      tags: ['Syntax', 'Functions', 'OOP', 'Laravel'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Intermediate',
+      views: 32100,
+      rating: 4.7,
+      sections: [
+        {
+          id: 'php-basics',
+          title: 'PHP Basics',
+          content: [
+            {
+              subtitle: 'Variables & Data Types',
+              description: 'PHP variable declarations and types',
+              code: `<?php
+// Variables
+$name = "Alice";
+$age = 30;
+$price = 19.99;
+$isActive = true;
+
+// Arrays
+$fruits = array("apple", "banana", "cherry");
+$fruits = ["apple", "banana", "cherry"]; // Short syntax
+
+// Associative arrays
+$person = [
+    "name" => "Alice",
+    "age" => 30,
+    "city" => "New York"
+];
+
+// Type checking
+var_dump($name);  // string(5) "Alice"
+gettype($age);    // "integer"
+is_string($name); // true`,
+              language: 'php'
+            },
+            {
+              subtitle: 'Functions',
+              description: 'Define and call functions',
+              code: `<?php
+// Basic function
+function greet($name) {
+    return "Hello, " . $name . "!";
+}
+
+echo greet("Alice");
+
+// Function with default parameters
+function power($base, $exponent = 2) {
+    return pow($base, $exponent);
+}
+
+echo power(3);    // 9
+echo power(3, 3); // 27
+
+// Type declarations
+function add(int $a, int $b): int {
+    return $a + $b;
+}
+
+// Variable functions
+$func = "greet";
+echo $func("Bob");
+
+// Anonymous functions (closures)
+$multiply = function($a, $b) {
+    return $a * $b;
+};
+
+echo $multiply(5, 3); // 15`,
+              language: 'php'
+            },
+            {
+              subtitle: 'Classes & Objects',
+              description: 'Object-oriented programming in PHP',
+              code: `<?php
+class Person {
+    // Properties
+    public $name;
+    private $age;
+    protected $email;
+    
+    // Constructor
+    public function __construct($name, $age, $email) {
+        $this->name = $name;
+        $this->age = $age;
+        $this->email = $email;
+    }
+    
+    // Methods
+    public function greet() {
+        return "Hello, I'm " . $this->name;
+    }
+    
+    public function getAge() {
+        return $this->age;
+    }
+}
+
+// Create instance
+$person = new Person("Alice", 30, "alice@example.com");
+echo $person->greet();
+echo $person->getAge();
+
+// Inheritance
+class Employee extends Person {
+    private $salary;
+    
+    public function __construct($name, $age, $email, $salary) {
+        parent::__construct($name, $age, $email);
+        $this->salary = $salary;
+    }
+    
+    public function getSalary() {
+        return $this->salary;
+    }
+}`,
+              language: 'php'
+            }
+          ]
+        }
+      ]
+    },
+    'c-basics': {
+      id: 'c-basics',
+      title: 'C Programming',
+      category: 'C',
+      categoryColor: 'bg-gray-600/10 text-gray-700 border-gray-600/20',
+      description: 'C programming fundamentals, memory management, and system-level programming',
+      tags: ['Syntax', 'Pointers', 'Memory', 'System Programming'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Advanced',
+      views: 28500,
+      rating: 4.8,
+      sections: [
+        {
+          id: 'c-basics',
+          title: 'C Basics',
+          content: [
+            {
+              subtitle: 'Variables & Data Types',
+              description: 'Basic C data types and declarations',
+              code: `#include <stdio.h>
+
+int main() {
+    // Basic types
+    int age = 25;
+    float price = 19.99f;
+    double pi = 3.14159;
+    char grade = 'A';
+    
+    // Constants
+    const int MAX_SIZE = 100;
+    #define PI 3.14159
+    
+    // Arrays
+    int numbers[5] = {1, 2, 3, 4, 5};
+    char name[] = "Alice";
+    
+    // Strings
+    char str[20] = "Hello, World!";
+    
+    printf("Age: %d\\n", age);
+    printf("Price: %.2f\\n", price);
+    printf("Grade: %c\\n", grade);
+    printf("Name: %s\\n", name);
+    
+    return 0;
+}`,
+              language: 'c'
+            },
+            {
+              subtitle: 'Pointers & Memory',
+              description: 'Work with pointers and dynamic memory',
+              code: `#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int x = 10;
+    int *ptr = &x;  // Pointer to x
+    
+    printf("Value: %d\\n", *ptr);  // 10
+    printf("Address: %p\\n", ptr);
+    
+    *ptr = 20;  // Modify through pointer
+    printf("x is now: %d\\n", x);  // 20
+    
+    // Dynamic memory allocation
+    int *arr = (int*)malloc(5 * sizeof(int));
+    if (arr != NULL) {
+        for (int i = 0; i < 5; i++) {
+            arr[i] = i + 1;
+        }
+        free(arr);  // Free memory
+    }
+    
+    // Calloc (initialized to zero)
+    int *zeros = (int*)calloc(5, sizeof(int));
+    
+    // Realloc (resize)
+    zeros = (int*)realloc(zeros, 10 * sizeof(int));
+    free(zeros);
+    
+    return 0;
+}`,
+              language: 'c'
+            },
+            {
+              subtitle: 'Functions',
+              description: 'Define and call functions',
+              code: `#include <stdio.h>
+
+// Function declaration
+int add(int a, int b);
+void printMessage(char *message);
+
+int main() {
+    int result = add(5, 3);
+    printf("Sum: %d\\n", result);
+    printMessage("Hello, C!");
+    return 0;
+}
+
+// Function definition
+int add(int a, int b) {
+    return a + b;
+}
+
+void printMessage(char *message) {
+    printf("%s\\n", message);
+}
+
+// Function with pointers
+void swap(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main() {
+    int x = 10, y = 20;
+    swap(&x, &y);
+    printf("x: %d, y: %d\\n", x, y);  // x: 20, y: 10
+    return 0;
+}`,
+              language: 'c'
+            }
+          ]
+        }
+      ]
+    },
+    'csharp-basics': {
+      id: 'csharp-basics',
+      title: 'C# Programming',
+      category: 'C#',
+      categoryColor: 'bg-purple-600/10 text-purple-700 border-purple-600/20',
+      description: 'C# language features, .NET framework, LINQ, and async programming patterns',
+      tags: ['Syntax', 'LINQ', 'Async', '.NET'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Intermediate',
+      views: 29800,
+      rating: 4.7,
+      sections: [
+        {
+          id: 'csharp-basics',
+          title: 'C# Basics',
+          content: [
+            {
+              subtitle: 'Variables & Types',
+              description: 'C# data types and variable declarations',
+              code: `using System;
+
+class Program {
+    static void Main() {
+        // Value types
+        int age = 25;
+        double price = 19.99;
+        bool isActive = true;
+        char grade = 'A';
+        
+        // Reference types
+        string name = "Alice";
+        object obj = new object();
+        
+        // Nullable types
+        int? nullableInt = null;
+        bool? nullableBool = null;
+        
+        // Var keyword (type inference)
+        var count = 10;  // int
+        var message = "Hello";  // string
+        
+        // Constants
+        const int MAX_SIZE = 100;
+        const double PI = 3.14159;
+        
+        Console.WriteLine($"Name: {name}, Age: {age}");
+    }
+}`,
+              language: 'csharp'
+            },
+            {
+              subtitle: 'Classes & Objects',
+              description: 'Object-oriented programming in C#',
+              code: `using System;
+
+// Class definition
+public class Person {
+    // Properties
+    public string Name { get; set; }
+    private int age;
+    
+    // Constructor
+    public Person(string name, int age) {
+        Name = name;
+        this.age = age;
+    }
+    
+    // Method
+    public void Greet() {
+        Console.WriteLine($"Hello, I'm {Name}");
+    }
+    
+    // Property with getter/setter
+    public int Age {
+        get { return age; }
+        set {
+            if (value > 0) {
+                age = value;
+            }
+        }
+    }
+}
+
+// Inheritance
+public class Employee : Person {
+    public decimal Salary { get; set; }
+    
+    public Employee(string name, int age, decimal salary) 
+        : base(name, age) {
+        Salary = salary;
+    }
+}
+
+// Usage
+var person = new Person("Alice", 30);
+person.Greet();
+person.Age = 31;`,
+              language: 'csharp'
+            },
+            {
+              subtitle: 'LINQ & Collections',
+              description: 'Language Integrated Query',
+              code: `using System;
+using System.Linq;
+using System.Collections.Generic;
+
+var numbers = new List<int> { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+
+// LINQ query syntax
+var evens = from n in numbers
+            where n % 2 == 0
+            select n;
+
+// LINQ method syntax
+var evens2 = numbers.Where(n => n % 2 == 0);
+var doubled = numbers.Select(n => n * 2);
+var sum = numbers.Sum();
+var max = numbers.Max();
+var min = numbers.Min();
+var average = numbers.Average();
+
+// Filter and transform
+var result = numbers
+    .Where(n => n > 5)
+    .Select(n => n * n)
+    .ToList();
+
+// First/Last
+var first = numbers.First();
+var last = numbers.Last();
+var firstOrDefault = numbers.FirstOrDefault(n => n > 100);`,
+              language: 'csharp'
+            },
+            {
+              subtitle: 'Async Programming',
+              description: 'Asynchronous operations with async/await',
+              code: `using System;
+using System.Net.Http;
+using System.Threading.Tasks;
+
+// Async method
+public async Task<string> FetchDataAsync() {
+    using (var client = new HttpClient()) {
+        var response = await client.GetStringAsync("https://api.example.com/data");
+        return response;
+    }
+}
+
+// Async Main (C# 7.1+)
+static async Task Main(string[] args) {
+    var data = await FetchDataAsync();
+    Console.WriteLine(data);
+}
+
+// Multiple async operations
+public async Task ProcessDataAsync() {
+    var task1 = FetchDataAsync();
+    var task2 = FetchDataAsync();
+    
+    var results = await Task.WhenAll(task1, task2);
+    
+    // Or wait for first to complete
+    var firstResult = await Task.WhenAny(task1, task2);
+}`,
+              language: 'csharp'
+            }
+          ]
+        }
+      ]
+    },
+    'kotlin-basics': {
+      id: 'kotlin-basics',
+      title: 'Kotlin Programming',
+      category: 'Kotlin',
+      categoryColor: 'bg-purple-500/10 text-purple-600 border-purple-500/20',
+      description: 'Kotlin syntax, null safety, coroutines, and Android development essentials',
+      tags: ['Syntax', 'Null Safety', 'Coroutines', 'Android'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Intermediate',
+      views: 24500,
+      rating: 4.8,
+      sections: [
+        {
+          id: 'kotlin-basics',
+          title: 'Kotlin Basics',
+          content: [
+            {
+              subtitle: 'Variables & Types',
+              description: 'Kotlin variable declarations and type system',
+              code: `// Variables
+var mutableVar = "Can change"
+val immutableVal = "Cannot change"
+
+// Type annotations
+var name: String = "Alice"
+var age: Int = 30
+var price: Double = 19.99
+var isActive: Boolean = true
+
+// Null safety
+var nullable: String? = null
+var nonNullable: String = "Not null"
+
+// Safe call operator
+val length = nullable?.length  // Returns null if nullable is null
+
+// Elvis operator
+val result = nullable?.length ?: 0  // Default to 0 if null
+
+// Not-null assertion (use carefully!)
+val forced = nullable!!.length  // Throws if null
+
+// Arrays and lists
+val numbers = arrayOf(1, 2, 3)
+val list = listOf("apple", "banana", "cherry")
+val mutableList = mutableListOf(1, 2, 3)`,
+              language: 'kotlin'
+            },
+            {
+              subtitle: 'Functions',
+              description: 'Function definitions and lambda expressions',
+              code: `// Basic function
+fun greet(name: String): String {
+    return "Hello, $name!"
+}
+
+// Single expression function
+fun add(a: Int, b: Int) = a + b
+
+// Default parameters
+fun power(base: Int, exponent: Int = 2) = Math.pow(base.toDouble(), exponent.toDouble())
+
+// Named parameters
+power(base = 3, exponent = 3)
+power(exponent = 3, base = 3)  // Order doesn't matter
+
+// Extension functions
+fun String.removeSpaces(): String {
+    return this.replace(" ", "")
+}
+
+val text = "Hello World".removeSpaces()  // "HelloWorld"
+
+// Lambda expressions
+val multiply = { a: Int, b: Int -> a * b }
+val result = multiply(5, 3)  // 15
+
+// Higher-order functions
+fun operate(a: Int, b: Int, operation: (Int, Int) -> Int): Int {
+    return operation(a, b)
+}
+
+val sum = operate(5, 3) { x, y -> x + y }`,
+              language: 'kotlin'
+            },
+            {
+              subtitle: 'Classes & Objects',
+              description: 'Object-oriented programming in Kotlin',
+              code: `// Data class
+data class Person(val name: String, val age: Int)
+
+val person = Person("Alice", 30)
+println(person.name)  // Alice
+
+// Regular class
+class Employee(val name: String, val age: Int) {
+    var salary: Double = 0.0
+    
+    fun greet() {
+        println("Hello, I'm $name")
+    }
+}
+
+// Inheritance
+open class Animal(val name: String) {
+    open fun makeSound() {
+        println("Some sound")
+    }
+}
+
+class Dog(name: String) : Animal(name) {
+    override fun makeSound() {
+        println("$name says Woof!")
+    }
+}
+
+// Companion object (static)
+class MathUtils {
+    companion object {
+        fun add(a: Int, b: Int) = a + b
+    }
+}
+
+val result = MathUtils.add(5, 3)`,
+              language: 'kotlin'
+            },
+            {
+              subtitle: 'Coroutines',
+              description: 'Asynchronous programming with coroutines',
+              code: `import kotlinx.coroutines.*
+
+// Suspend function
+suspend fun fetchData(): String {
+    delay(1000)  // Simulate network call
+    return "Data"
+}
+
+// Launch coroutine
+fun main() {
+    GlobalScope.launch {
+        val data = fetchData()
+        println(data)
+    }
+    Thread.sleep(2000)  // Wait for coroutine
+}
+
+// Async/await pattern
+suspend fun fetchMultiple(): List<String> {
+    val deferred1 = GlobalScope.async { fetchData() }
+    val deferred2 = GlobalScope.async { fetchData() }
+    
+    return listOf(deferred1.await(), deferred2.await())
+}
+
+// Coroutine scope
+runBlocking {
+    val data = fetchData()
+    println(data)
+}`,
+              language: 'kotlin'
+            }
+          ]
+        }
+      ]
+    },
+    'rust-basics': {
+      id: 'rust-basics',
+      title: 'Rust Programming',
+      category: 'Rust',
+      categoryColor: 'bg-orange-600/10 text-orange-700 border-orange-600/20',
+      description: 'Rust ownership model, borrowing, lifetimes, and safe systems programming',
+      tags: ['Ownership', 'Borrowing', 'Lifetimes', 'Memory Safety'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Advanced',
+      views: 18900,
+      rating: 4.9,
+      sections: [
+        {
+          id: 'rust-basics',
+          title: 'Rust Basics',
+          content: [
+            {
+              subtitle: 'Variables & Types',
+              description: 'Rust variable declarations and type system',
+              code: `// Variables (immutable by default)
+let x = 5;
+let name = "Alice";
+
+// Mutable variables
+let mut count = 0;
+count += 1;
+
+// Type annotations
+let age: i32 = 30;
+let price: f64 = 19.99;
+let is_active: bool = true;
+
+// Tuples
+let tuple: (i32, f64, bool) = (10, 3.14, true);
+let (x, y, z) = tuple;
+
+// Arrays
+let arr = [1, 2, 3, 4, 5];
+let first = arr[0];
+
+// Vectors
+let mut vec = Vec::new();
+vec.push(1);
+vec.push(2);
+
+let vec2 = vec![1, 2, 3];
+
+// Strings
+let s1 = "Hello";  // &str (string slice)
+let s2 = String::from("World");  // String (owned)`,
+              language: 'rust'
+            },
+            {
+              subtitle: 'Ownership & Borrowing',
+              description: 'Rust ownership system',
+              code: `// Ownership
+let s1 = String::from("hello");
+let s2 = s1;  // s1 moved to s2, s1 no longer valid
+// println!("{}", s1);  // Error! s1 no longer valid
+
+// Clone (deep copy)
+let s1 = String::from("hello");
+let s2 = s1.clone();  // Both valid
+
+// Borrowing (references)
+let s1 = String::from("hello");
+let len = calculate_length(&s1);  // Borrow s1
+println!("{}", s1);  // Still valid
+
+fn calculate_length(s: &String) -> usize {
+    s.len()
+}
+
+// Mutable references
+let mut s = String::from("hello");
+change(&mut s);
+
+fn change(s: &mut String) {
+    s.push_str(", world");
+}
+
+// Only one mutable reference at a time
+let mut s = String::from("hello");
+let r1 = &mut s;
+// let r2 = &mut s;  // Error!`,
+              language: 'rust'
+            },
+            {
+              subtitle: 'Functions & Structs',
+              description: 'Functions and custom types',
+              code: `// Functions
+fn add(a: i32, b: i32) -> i32 {
+    a + b  // No semicolon = return value
+}
+
+fn greet(name: &str) {
+    println!("Hello, {}!", name);
+}
+
+// Structs
+struct Person {
+    name: String,
+    age: u32,
+}
+
+let person = Person {
+    name: String::from("Alice"),
+    age: 30,
+};
+
+// Methods
+impl Person {
+    fn new(name: String, age: u32) -> Person {
+        Person { name, age }
+    }
+    
+    fn greet(&self) {
+        println!("Hello, I'm {}", self.name);
+    }
+}
+
+let person = Person::new(String::from("Alice"), 30);
+person.greet();`,
+              language: 'rust'
+            }
+          ]
+        }
+      ]
+    },
+    'swift-basics': {
+      id: 'swift-basics',
+      title: 'Swift Programming',
+      category: 'Swift',
+      categoryColor: 'bg-orange-500/10 text-orange-600 border-orange-500/20',
+      description: 'Swift language features, optionals, protocols, and iOS development fundamentals',
+      tags: ['Syntax', 'Optionals', 'Protocols', 'iOS'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Intermediate',
+      views: 22300,
+      rating: 4.7,
+      sections: [
+        {
+          id: 'swift-basics',
+          title: 'Swift Basics',
+          content: [
+            {
+              subtitle: 'Variables & Types',
+              description: 'Swift variable declarations and type system',
+              code: `// Variables
+var mutableVar = "Can change"
+let immutableVal = "Cannot change"
+
+// Type annotations
+var name: String = "Alice"
+var age: Int = 30
+var price: Double = 19.99
+var isActive: Bool = true
+
+// Optionals
+var optionalString: String? = nil
+optionalString = "Hello"
+
+// Optional binding
+if let unwrapped = optionalString {
+    print(unwrapped)
+}
+
+// Optional chaining
+let length = optionalString?.count
+
+// Nil coalescing
+let result = optionalString ?? "Default"
+
+// Force unwrap (use carefully!)
+let forced = optionalString!
+
+// Arrays
+var numbers = [1, 2, 3, 4, 5]
+numbers.append(6)
+
+// Dictionaries
+var person = ["name": "Alice", "age": "30"]
+person["city"] = "New York"`,
+              language: 'swift'
+            },
+            {
+              subtitle: 'Functions & Closures',
+              description: 'Function definitions and closures',
+              code: `// Basic function
+func greet(name: String) -> String {
+    return "Hello, \\(name)!"
+}
+
+// Function with multiple return values
+func getStats(numbers: [Int]) -> (min: Int, max: Int, sum: Int) {
+    let min = numbers.min() ?? 0
+    let max = numbers.max() ?? 0
+    let sum = numbers.reduce(0, +)
+    return (min, max, sum)
+}
+
+// Closures
+let multiply = { (a: Int, b: Int) -> Int in
+    return a * b
+}
+
+let result = multiply(5, 3)
+
+// Trailing closure syntax
+let numbers = [1, 2, 3, 4, 5]
+let doubled = numbers.map { $0 * 2 }
+
+// Escaping closures
+func performAsync(completion: @escaping (String) -> Void) {
+    DispatchQueue.main.async {
+        completion("Done")
+    }
+}`,
+              language: 'swift'
+            },
+            {
+              subtitle: 'Classes & Protocols',
+              description: 'Object-oriented programming and protocols',
+              code: `// Class
+class Person {
+    var name: String
+    var age: Int
+    
+    init(name: String, age: Int) {
+        self.name = name
+        self.age = age
+    }
+    
+    func greet() {
+        print("Hello, I'm \\(name)")
+    }
+}
+
+// Struct (value type)
+struct Point {
+    var x: Double
+    var y: Double
+}
+
+// Protocol
+protocol Drawable {
+    func draw()
+    var area: Double { get }
+}
+
+// Protocol conformance
+class Circle: Drawable {
+    var radius: Double
+    
+    init(radius: Double) {
+        self.radius = radius
+    }
+    
+    func draw() {
+        print("Drawing circle")
+    }
+    
+    var area: Double {
+        return Double.pi * radius * radius
+    }
+}
+
+// Extension
+extension String {
+    func removeSpaces() -> String {
+        return self.replacingOccurrences(of: " ", with: "")
+    }
+}`,
+              language: 'swift'
+            }
+          ]
+        }
+      ]
+    },
+    'bash-basics': {
+      id: 'bash-basics',
+      title: 'Bash Scripting',
+      category: 'Bash',
+      categoryColor: 'bg-green-600/10 text-green-700 border-green-600/20',
+      description: 'Shell scripting, command-line utilities, and automation with Bash',
+      tags: ['Scripting', 'CLI', 'Automation', 'Shell'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Beginner',
+      views: 31200,
+      rating: 4.6,
+      sections: [
+        {
+          id: 'bash-basics',
+          title: 'Bash Basics',
+          content: [
+            {
+              subtitle: 'Variables & Scripts',
+              description: 'Bash variables and script structure',
+              code: `#!/bin/bash
+
+# Variables
+name="Alice"
+age=30
+price=19.99
+
+# Use variables
+echo "Name: $name"
+echo "Age: ${age}"
+
+# Command substitution
+current_date=$(date)
+files=$(ls)
+
+# Arrays
+fruits=("apple" "banana" "cherry")
+echo \${fruits[0]}  # apple
+# To get all elements, use: echo \${fruits[*]}
+
+# Read-only variables
+readonly PI=3.14159
+
+# Environment variables
+echo $HOME
+echo $PATH
+export MY_VAR="value"`,
+              language: 'bash'
+            },
+            {
+              subtitle: 'Control Flow',
+              description: 'Conditionals and loops',
+              code: `#!/bin/bash
+
+# If statement
+if [ $age -ge 18 ]; then
+    echo "Adult"
+elif [ $age -ge 13 ]; then
+    echo "Teenager"
+else
+    echo "Child"
+fi
+
+# Case statement
+case $day in
+    "Monday")
+        echo "Start of week"
+        ;;
+    "Friday")
+        echo "End of week"
+        ;;
+    *)
+        echo "Midweek"
+        ;;
+esac
+
+# For loop
+for i in {1..5}; do
+    echo $i
+done
+
+# For loop over array
+for fruit in "apple" "banana" "cherry"; do
+    echo $fruit
+done
+
+# While loop
+count=0
+while [ $count -lt 5 ]; do
+    echo $count
+    ((count++))
+done
+
+# Until loop
+until [ $count -ge 10 ]; do
+    echo $count
+    ((count++))
+done`,
+              language: 'bash'
+            },
+            {
+              subtitle: 'Functions & Scripts',
+              description: 'Define functions and create scripts',
+              code: `#!/bin/bash
+
+# Function definition
+greet() {
+    local name=$1
+    echo "Hello, $name!"
+}
+
+greet "Alice"
+
+# Function with return value
+add() {
+    local a=$1
+    local b=$2
+    return $((a + b))
+}
+
+add 5 3
+result=$?
+echo "Sum: $result"
+
+# Script arguments
+echo "Script name: $0"
+echo "First argument: $1"
+echo "All arguments: $@"
+echo "Number of arguments: $#"
+
+# Check if file exists
+if [ -f "file.txt" ]; then
+    echo "File exists"
+fi
+
+# Check if directory exists
+if [ -d "directory" ]; then
+    echo "Directory exists"
+fi`,
+              language: 'bash'
+            }
+          ]
+        }
+      ]
+    },
+    'powershell-basics': {
+      id: 'powershell-basics',
+      title: 'PowerShell',
+      category: 'PowerShell',
+      categoryColor: 'bg-blue-600/10 text-blue-700 border-blue-600/20',
+      description: 'PowerShell cmdlets, scripting, and Windows system administration',
+      tags: ['Cmdlets', 'Scripting', 'Windows', 'Automation'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Intermediate',
+      views: 18700,
+      rating: 4.5,
+      sections: [
+        {
+          id: 'powershell-basics',
+          title: 'PowerShell Basics',
+          content: [
+            {
+              subtitle: 'Variables & Types',
+              description: 'PowerShell variables and data types',
+              code: `# Variables
+$name = "Alice"
+$age = 30
+$price = 19.99
+$isActive = $true
+
+# Type casting
+[int]$count = "42"
+[string]$number = 100
+
+# Arrays
+$fruits = @("apple", "banana", "cherry")
+$numbers = 1, 2, 3, 4, 5
+
+# Hashtables
+$person = @{
+    Name = "Alice"
+    Age = 30
+    City = "New York"
+}
+
+$person.Name
+$person["Age"] = 31
+
+# Variables scope
+$script:globalVar = "Global"
+$local:localVar = "Local"`,
+              language: 'powershell'
+            },
+            {
+              subtitle: 'Cmdlets & Pipelines',
+              description: 'PowerShell cmdlets and pipeline operations',
+              code: `# Get cmdlets
+Get-Process
+Get-Service
+Get-ChildItem
+
+# Set cmdlets
+Set-Location C:\\Users
+Set-Content file.txt "Content"
+
+# Pipeline
+Get-Process | Where-Object {$_.CPU -gt 100}
+Get-Service | Select-Object Name, Status
+Get-ChildItem | Sort-Object Length -Descending
+
+# Filtering
+Get-Process | Where-Object {$_.Name -like "*chrome*"}
+Get-Service | Where-Object {$_.Status -eq "Running"}
+
+# Selecting properties
+Get-Process | Select-Object Name, Id, CPU
+Get-Service | Select-Object -First 5
+
+# Sorting
+Get-Process | Sort-Object CPU -Descending
+Get-ChildItem | Sort-Object Length`,
+              language: 'powershell'
+            },
+            {
+              subtitle: 'Functions & Scripts',
+              description: 'PowerShell functions and scripts',
+              code: `# Function definition
+function Greet {
+    param(
+        [string]$Name
+    )
+    Write-Host "Hello, $Name!"
+}
+
+Greet -Name "Alice"
+
+# Function with return value
+function Add {
+    param(
+        [int]$A,
+        [int]$B
+    )
+    return $A + $B
+}
+
+$result = Add -A 5 -B 3
+
+# Advanced function
+function Get-UserInfo {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory=$true)]
+        [string]$UserName,
+        
+        [Parameter(Mandatory=$false)]
+        [switch]$Detailed
+    )
+    
+    if ($Detailed) {
+        Write-Host "Detailed info for $UserName"
+    } else {
+        Write-Host "Basic info for $UserName"
+    }
+}
+
+Get-UserInfo -UserName "Alice" -Detailed`,
+              language: 'powershell'
+            }
+          ]
+        }
+      ]
+    },
+    'markdown-basics': {
+      id: 'markdown-basics',
+      title: 'Markdown',
+      category: 'Markdown',
+      categoryColor: 'bg-gray-500/10 text-gray-600 border-gray-500/20',
+      description: 'Markdown syntax for documentation, README files, and content formatting',
+      tags: ['Syntax', 'Documentation', 'Formatting', 'README'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Beginner',
+      views: 45200,
+      rating: 4.8,
+      sections: [
+        {
+          id: 'markdown-basics',
+          title: 'Markdown Syntax',
+          content: [
+            {
+              subtitle: 'Text Formatting',
+              description: 'Basic text formatting',
+              code: `# Heading 1
+## Heading 2
+### Heading 3
+
+**Bold text**
+*Italic text*
+***Bold and italic***
+
+~~Strikethrough~~
+
+> Blockquote
+
+Inline code with backticks
+
+Code block (javascript):
+// Code block
+function hello() {
+  console.log("Hello");
+}
+
+- Unordered list item
+- Another item
+  - Nested item
+
+1. Ordered list
+2. Second item
+3. Third item
+
+[Link text](https://example.com)
+![Alt text](image.jpg)`,
+              language: 'markdown'
+            },
+            {
+              subtitle: 'Tables & More',
+              description: 'Advanced Markdown features',
+              code: `| Column 1 | Column 2 | Column 3 |
+|----------|----------|----------|
+| Row 1    | Data     | Data     |
+| Row 2    | Data     | Data     |
+
+---
+
+Horizontal rule
+
+- [x] Completed task
+- [ ] Incomplete task
+
+Code block (diff):
++ Added line
+- Removed line`,
+              language: 'markdown'
+            }
+          ]
+        }
+      ]
+    },
+    'json-basics': {
+      id: 'json-basics',
+      title: 'JSON',
+      category: 'JSON',
+      categoryColor: 'bg-green-500/10 text-green-600 border-green-500/20',
+      description: 'JSON structure, parsing, and data interchange format best practices',
+      tags: ['Data Format', 'API', 'Parsing', 'Structure'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Beginner',
+      views: 52100,
+      rating: 4.9,
+      sections: [
+        {
+          id: 'json-basics',
+          title: 'JSON Basics',
+          content: [
+            {
+              subtitle: 'JSON Structure',
+              description: 'JSON syntax and data types',
+              code: `{
+  "string": "value",
+  "number": 42,
+  "float": 3.14,
+  "boolean": true,
+  "null": null,
+  "array": [1, 2, 3],
+  "object": {
+    "nested": "value"
+  }
+}
+
+// Array of objects
+[
+  {
+    "name": "Alice",
+    "age": 30
+  },
+  {
+    "name": "Bob",
+    "age": 25
+  }
+]`,
+              language: 'json'
+            },
+            {
+              subtitle: 'JSON in JavaScript',
+              description: 'Parse and stringify JSON',
+              code: `// Parse JSON string
+const jsonString = '{"name":"Alice","age":30}';
+const obj = JSON.parse(jsonString);
+console.log(obj.name);  // "Alice"
+
+// Stringify object
+const person = { name: "Alice", age: 30 };
+const json = JSON.stringify(person);
+console.log(json);  // '{"name":"Alice","age":30}'
+
+// Pretty print
+const pretty = JSON.stringify(person, null, 2);
+
+// Parse with error handling
+try {
+  const data = JSON.parse(jsonString);
+} catch (e) {
+  console.error("Invalid JSON:", e);
+}`,
+              language: 'javascript'
+            }
+          ]
+        }
+      ]
+    },
+    'latex-basics': {
+      id: 'latex-basics',
+      title: 'LaTeX',
+      category: 'LaTeX',
+      categoryColor: 'bg-blue-500/10 text-blue-600 border-blue-500/20',
+      description: 'LaTeX document preparation, mathematical typesetting, and academic writing',
+      tags: ['Documentation', 'Math', 'Typesetting', 'Academic'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Intermediate',
+      views: 18900,
+      rating: 4.7,
+      sections: [
+        {
+          id: 'latex-basics',
+          title: 'LaTeX Basics',
+          content: [
+            {
+              subtitle: 'Document Structure',
+              description: 'Basic LaTeX document setup',
+              code: `\\documentclass{article}
+\\usepackage[utf8]{inputenc}
+\\usepackage{amsmath}
+
+\\title{My Document}
+\\author{Author Name}
+\\date{\\today}
+
+\\begin{document}
+\\maketitle
+
+\\section{Introduction}
+This is the introduction.
+
+\\section{Main Content}
+\\subsection{Subsection}
+Content here.
+
+\\end{document}`,
+              language: 'latex'
+            },
+            {
+              subtitle: 'Mathematical Expressions',
+              description: 'Math mode and equations',
+              code: `Inline math: $E = mc^2$
+
+Display math:
+\\[E = mc^2\\]
+
+Numbered equation:
+\\begin{equation}
+\\int_{-\\infty}^{\\infty} e^{-x^2} dx = \\sqrt{\\pi}
+\\end{equation}
+
+Fractions: $\\frac{a}{b}$
+
+Sum: $\\sum_{i=1}^{n} i$
+
+Greek letters: $\\alpha, \\beta, \\gamma, \\pi$`,
+              language: 'latex'
+            }
+          ]
+        }
+      ]
+    },
+    'matlab-basics': {
+      id: 'matlab-basics',
+      title: 'MATLAB',
+      category: 'MATLAB',
+      categoryColor: 'bg-yellow-600/10 text-yellow-700 border-yellow-600/20',
+      description: 'MATLAB syntax, matrix operations, and scientific computing techniques',
+      tags: ['Math', 'Matrices', 'Scientific Computing', 'Simulation'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Intermediate',
+      views: 15200,
+      rating: 4.6,
+      sections: [
+        {
+          id: 'matlab-basics',
+          title: 'MATLAB Basics',
+          content: [
+            {
+              subtitle: 'Variables & Matrices',
+              description: 'MATLAB variables and matrix operations',
+              code: `% Variables
+x = 10;
+name = 'Alice';
+isActive = true;
+
+% Matrices
+A = [1, 2, 3; 4, 5, 6];
+B = [1 2 3; 4 5 6];  % Same as above
+
+% Matrix operations
+C = A + B;
+D = A * B';
+E = A .* B;  % Element-wise
+
+% Special matrices
+zeros(3, 3)  % 3x3 matrix of zeros
+ones(2, 2)   % 2x2 matrix of ones
+eye(3)       % 3x3 identity matrix
+rand(3, 3)   % Random matrix`,
+              language: 'matlab'
+            },
+            {
+              subtitle: 'Functions & Scripts',
+              description: 'MATLAB functions and scripts',
+              code: `% Function definition
+function result = add(a, b)
+    result = a + b;
+end
+
+% Script file
+% myScript.m
+x = 1:10;
+y = x.^2;
+plot(x, y);
+
+% Anonymous functions
+f = @(x) x^2 + 2*x + 1;
+result = f(5);
+
+% Built-in functions
+max(A)      % Maximum of each column
+min(A)      % Minimum of each column
+sum(A)      % Sum of each column
+mean(A)     % Mean of each column`,
+              language: 'matlab'
+            }
+          ]
+        }
+      ]
+    },
+    'sass-basics': {
+      id: 'sass-basics',
+      title: 'Sass',
+      category: 'Sass',
+      categoryColor: 'bg-pink-500/10 text-pink-600 border-pink-500/20',
+      description: 'Sass preprocessor features, mixins, functions, and CSS architecture',
+      tags: ['Preprocessor', 'Mixins', 'Variables', 'CSS'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Beginner',
+      views: 28900,
+      rating: 4.7,
+      sections: [
+        {
+          id: 'sass-basics',
+          title: 'Sass Basics',
+          content: [
+            {
+              subtitle: 'Variables & Nesting',
+              description: 'Sass variables and nested selectors',
+              code: `// Variables
+$primary-color: #007bff;
+$font-size: 16px;
+$spacing: 20px;
+
+.button {
+  background: $primary-color;
+  font-size: $font-size;
+  padding: $spacing;
+  
+  // Nesting
+  &:hover {
+    background: darken($primary-color, 10%);
+  }
+  
+  &.active {
+    background: lighten($primary-color, 10%);
+  }
+  
+  .icon {
+    margin-right: 10px;
+  }
+}`,
+              language: 'scss'
+            },
+            {
+              subtitle: 'Mixins & Functions',
+              description: 'Reusable code with mixins',
+              code: `// Mixin
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  @include flex-center;
+}
+
+// Mixin with parameters
+@mixin button($bg-color, $text-color) {
+  background: $bg-color;
+  color: $text-color;
+  padding: 10px 20px;
+  border: none;
+}
+
+.primary-button {
+  @include button(#007bff, white);
+}
+
+// Functions
+@function calculate-rem($px) {
+  @return $px / 16px * 1rem;
+}
+
+.text {
+  font-size: calculate-rem(24px);
+}`,
+              language: 'scss'
+            }
+          ]
+        }
+      ]
+    },
+    'jquery-basics': {
+      id: 'jquery-basics',
+      title: 'jQuery',
+      category: 'jQuery',
+      categoryColor: 'bg-blue-500/10 text-blue-600 border-blue-500/20',
+      description: 'jQuery selectors, DOM manipulation, AJAX, and common plugin patterns',
+      tags: ['DOM', 'AJAX', 'Selectors', 'Plugins'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Beginner',
+      views: 35200,
+      rating: 4.6,
+      sections: [
+        {
+          id: 'jquery-basics',
+          title: 'jQuery Basics',
+          content: [
+            {
+              subtitle: 'Selectors & DOM',
+              description: 'jQuery selectors and DOM manipulation',
+              code: `// Selectors
+$('#myId')           // ID selector
+$('.myClass')         // Class selector
+$('div')              // Element selector
+$('div.myClass')      // Combined
+
+// DOM manipulation
+$('#element').text('New text');
+$('#element').html('<strong>HTML</strong>');
+$('#element').val('Input value');
+
+// CSS
+$('#element').css('color', 'red');
+$('#element').addClass('active');
+$('#element').removeClass('inactive');
+$('#element').toggleClass('active');
+
+// Attributes
+$('#element').attr('href', 'https://example.com');
+$('#element').data('key', 'value');`,
+              language: 'javascript'
+            },
+            {
+              subtitle: 'Events & AJAX',
+              description: 'Event handling and AJAX requests',
+              code: `// Events
+$('#button').click(function() {
+  alert('Clicked!');
+});
+
+$('#input').on('keyup', function() {
+  console.log($(this).val());
+});
+
+// AJAX
+$.ajax({
+  url: '/api/data',
+  method: 'GET',
+  success: function(data) {
+    console.log(data);
+  },
+  error: function(error) {
+    console.error(error);
+  }
+});
+
+// Shorthand
+$.get('/api/data', function(data) {
+  console.log(data);
+});
+
+$.post('/api/data', { name: 'Alice' }, function(response) {
+  console.log(response);
+});`,
+              language: 'javascript'
+            }
+          ]
+        }
+      ]
+    },
+    'ruby-basics': {
+      id: 'ruby-basics',
+      title: 'Ruby',
+      category: 'Ruby',
+      categoryColor: 'bg-red-500/10 text-red-600 border-red-500/20',
+      description: 'Ruby syntax, blocks, iterators, and object-oriented programming in Ruby',
+      tags: ['Syntax', 'Blocks', 'Iterators', 'OOP'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Intermediate',
+      views: 22100,
+      rating: 4.7,
+      sections: [
+        {
+          id: 'ruby-basics',
+          title: 'Ruby Basics',
+          content: [
+            {
+              subtitle: 'Variables & Types',
+              description: 'Ruby variables and data types',
+              code: `# Variables
+name = "Alice"
+age = 30
+price = 19.99
+is_active = true
+
+# Symbols
+:status
+:name
+
+# Arrays
+fruits = ["apple", "banana", "cherry"]
+numbers = [1, 2, 3, 4, 5]
+
+# Hashes
+person = {
+  name: "Alice",
+  age: 30,
+  city: "New York"
+}
+
+person[:name]  # "Alice"
+person["name"] = "Bob"`,
+              language: 'ruby'
+            },
+            {
+              subtitle: 'Blocks & Iterators',
+              description: 'Ruby blocks and iteration',
+              code: `# Blocks
+5.times do |i|
+  puts i
+end
+
+# Block with curly braces
+[1, 2, 3].each { |n| puts n * 2 }
+
+# Map
+doubled = [1, 2, 3].map { |n| n * 2 }
+
+# Select
+evens = [1, 2, 3, 4, 5].select { |n| n.even? }
+
+# Reduce
+sum = [1, 2, 3, 4, 5].reduce(0) { |acc, n| acc + n }
+
+# Yield
+def greet
+  yield "Alice"
+end
+
+greet { |name| puts "Hello, #{name}!" }`,
+              language: 'ruby'
+            },
+            {
+              subtitle: 'Classes & Methods',
+              description: 'Object-oriented programming',
+              code: `class Person
+  attr_accessor :name, :age
+  
+  def initialize(name, age)
+    @name = name
+    @age = age
+  end
+  
+  def greet
+    "Hello, I'm #{@name}"
+  end
+  
+  def self.create(name, age)
+    new(name, age)
+  end
+end
+
+person = Person.new("Alice", 30)
+puts person.greet
+
+# Inheritance
+class Employee < Person
+  def initialize(name, age, salary)
+    super(name, age)
+    @salary = salary
+  end
+end`,
+              language: 'ruby'
+            }
+          ]
+        }
+      ]
+    },
+    'flask-basics': {
+      id: 'flask-basics',
+      title: 'Flask',
+      category: 'Flask',
+      categoryColor: 'bg-green-500/10 text-green-600 border-green-500/20',
+      description: 'Flask web framework, routing, templates, and RESTful API development',
+      tags: ['Web Framework', 'Python', 'Routing', 'API'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Beginner',
+      views: 32100,
+      rating: 4.7,
+      sections: [
+        {
+          id: 'flask-basics',
+          title: 'Flask Basics',
+          content: [
+            {
+              subtitle: 'Basic Flask App',
+              description: 'Create a Flask application',
+              code: `from flask import Flask, render_template, request, jsonify
+
+app = Flask(__name__)
+
+@app.route('/')
+def index():
+    return 'Hello, World!'
+
+@app.route('/user/<username>')
+def show_user(username):
+    return f'User: {username}'
+
+@app.route('/api/data', methods=['GET', 'POST'])
+def api_data():
+    if request.method == 'POST':
+        data = request.json
+        return jsonify({'status': 'success', 'data': data})
+    return jsonify({'data': 'some data'})
+
+if __name__ == '__main__':
+    app.run(debug=True)`,
+              language: 'python'
+            },
+            {
+              subtitle: 'Templates & Forms',
+              description: 'Jinja2 templates and form handling',
+              code: `# app.py
+from flask import Flask, render_template, request
+
+app = Flask(__name__)
+
+@app.route('/form', methods=['GET', 'POST'])
+def form():
+    if request.method == 'POST':
+        name = request.form['name']
+        email = request.form['email']
+        return f'Hello {name}, email: {email}'
+    return render_template('form.html')
+
+# templates/form.html
+"""
+<form method="POST">
+    <input type="text" name="name" placeholder="Name">
+    <input type="email" name="email" placeholder="Email">
+    <button type="submit">Submit</button>
+</form>
+"""`,
+              language: 'python'
+            }
+          ]
+        }
+      ]
+    },
+    'django-basics': {
+      id: 'django-basics',
+      title: 'Django',
+      category: 'Django',
+      categoryColor: 'bg-green-600/10 text-green-700 border-green-600/20',
+      description: 'Django framework, ORM, admin interface, and full-stack web development',
+      tags: ['Web Framework', 'Python', 'ORM', 'Admin'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Intermediate',
+      views: 28900,
+      rating: 4.8,
+      sections: [
+        {
+          id: 'django-basics',
+          title: 'Django Basics',
+          content: [
+            {
+              subtitle: 'Models & ORM',
+              description: 'Django models and database operations',
+              code: `from django.db import models
+
+class Person(models.Model):
+    name = models.CharField(max_length=100)
+    age = models.IntegerField()
+    email = models.EmailField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    
+    def __str__(self):
+        return self.name
+
+# Queries
+Person.objects.all()
+Person.objects.get(id=1)
+Person.objects.filter(age__gte=18)
+Person.objects.create(name="Alice", age=30, email="alice@example.com")
+
+# Update
+person = Person.objects.get(id=1)
+person.age = 31
+person.save()
+
+# Delete
+person.delete()`,
+              language: 'python'
+            },
+            {
+              subtitle: 'Views & URLs',
+              description: 'Django views and URL routing',
+              code: `# views.py
+from django.shortcuts import render
+from django.http import JsonResponse
+from .models import Person
+
+def index(request):
+    return render(request, 'index.html')
+
+def api_persons(request):
+    persons = Person.objects.all()
+    data = [{'name': p.name, 'age': p.age} for p in persons]
+    return JsonResponse({'data': data})
+
+# urls.py
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.index, name='index'),
+    path('api/persons/', views.api_persons, name='api_persons'),
+]`,
+              language: 'python'
+            }
+          ]
+        }
+      ]
+    },
+    'fastapi-basics': {
+      id: 'fastapi-basics',
+      title: 'FastAPI',
+      category: 'FastAPI',
+      categoryColor: 'bg-teal-500/10 text-teal-600 border-teal-500/20',
+      description: 'FastAPI framework, async endpoints, automatic documentation, and type hints',
+      tags: ['Web Framework', 'Python', 'Async', 'API'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Intermediate',
+      views: 24500,
+      rating: 4.9,
+      sections: [
+        {
+          id: 'fastapi-basics',
+          title: 'FastAPI Basics',
+          content: [
+            {
+              subtitle: 'Basic FastAPI App',
+              description: 'Create FastAPI application with type hints',
+              code: `from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Item(BaseModel):
+    name: str
+    price: float
+    is_available: bool = True
+
+@app.get("/")
+def read_root():
+    return {"message": "Hello World"}
+
+@app.get("/items/{item_id}")
+def read_item(item_id: int):
+    return {"item_id": item_id}
+
+@app.post("/items/")
+def create_item(item: Item):
+    return {"item": item}
+
+@app.put("/items/{item_id}")
+def update_item(item_id: int, item: Item):
+    return {"item_id": item_id, "item": item}`,
+              language: 'python'
+            },
+            {
+              subtitle: 'Async Endpoints',
+              description: 'Asynchronous route handlers',
+              code: `from fastapi import FastAPI
+import asyncio
+
+app = FastAPI()
+
+@app.get("/async")
+async def async_endpoint():
+    await asyncio.sleep(1)
+    return {"message": "Async response"}
+
+@app.get("/users/{user_id}")
+async def get_user(user_id: int):
+    # Simulate database call
+    await asyncio.sleep(0.1)
+    return {"user_id": user_id, "name": "Alice"}`,
+              language: 'python'
+            }
+          ]
+        }
+      ]
+    },
+    'selenium-basics': {
+      id: 'selenium-basics',
+      title: 'Selenium',
+      category: 'Selenium',
+      categoryColor: 'bg-yellow-500/10 text-yellow-600 border-yellow-500/20',
+      description: 'Web automation, browser testing, and element interaction with Selenium',
+      tags: ['Automation', 'Testing', 'Web Scraping', 'Browser'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Intermediate',
+      views: 19800,
+      rating: 4.6,
+      sections: [
+        {
+          id: 'selenium-basics',
+          title: 'Selenium Basics',
+          content: [
+            {
+              subtitle: 'Browser Setup & Navigation',
+              description: 'Initialize browser and navigate',
+              code: `from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+
+# Chrome driver
+driver = webdriver.Chrome()
+
+# Navigate
+driver.get("https://example.com")
+
+# Get page title
+title = driver.title
+
+# Get current URL
+url = driver.current_url
+
+# Navigate back/forward
+driver.back()
+driver.forward()
+
+# Refresh
+driver.refresh()
+
+# Close browser
+driver.quit()`,
+              language: 'python'
+            },
+            {
+              subtitle: 'Finding Elements',
+              description: 'Locate and interact with elements',
+              code: `from selenium.webdriver.common.by import By
+
+# Find elements
+element = driver.find_element(By.ID, "myId")
+element = driver.find_element(By.CLASS_NAME, "myClass")
+element = driver.find_element(By.TAG_NAME, "div")
+element = driver.find_element(By.CSS_SELECTOR, "#myId")
+element = driver.find_element(By.XPATH, "//div[@id='myId']")
+
+# Multiple elements
+elements = driver.find_elements(By.TAG_NAME, "div")
+
+# Interact with elements
+element.click()
+element.send_keys("text")
+text = element.text
+attribute = element.get_attribute("href")`,
+              language: 'python'
+            }
+          ]
+        }
+      ]
+    },
+    'kubernetes-basics': {
+      id: 'kubernetes-basics',
+      title: 'Kubernetes',
+      category: 'Kubernetes',
+      categoryColor: 'bg-blue-600/10 text-blue-700 border-blue-600/20',
+      description: 'Container orchestration, pods, services, and Kubernetes cluster management',
+      tags: ['Orchestration', 'Containers', 'Pods', 'Services'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Advanced',
+      views: 16200,
+      rating: 4.7,
+      sections: [
+        {
+          id: 'kubernetes-basics',
+          title: 'Kubernetes Basics',
+          content: [
+            {
+              subtitle: 'Pods & Deployments',
+              description: 'Create and manage pods and deployments',
+              code: `# pod.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-pod
+spec:
+  containers:
+  - name: nginx
+    image: nginx:latest
+    ports:
+    - containerPort: 80
+
+# deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+
+# Apply
+kubectl apply -f deployment.yaml
+kubectl get pods
+kubectl get deployments`,
+              language: 'yaml'
+            },
+            {
+              subtitle: 'Services & Ingress',
+              description: 'Expose applications with services',
+              code: `# service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-service
+spec:
+  selector:
+    app: nginx
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 80
+  type: LoadBalancer
+
+# ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: my-ingress
+spec:
+  rules:
+  - host: example.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: my-service
+            port:
+              number: 80`,
+              language: 'yaml'
+            }
+          ]
+        }
+      ]
+    },
+    'terraform-basics': {
+      id: 'terraform-basics',
+      title: 'Terraform',
+      category: 'Terraform',
+      categoryColor: 'bg-purple-600/10 text-purple-700 border-purple-600/20',
+      description: 'Infrastructure as code, resource provisioning, and cloud automation',
+      tags: ['IaC', 'Infrastructure', 'Cloud', 'Automation'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Advanced',
+      views: 14200,
+      rating: 4.8,
+      sections: [
+        {
+          id: 'terraform-basics',
+          title: 'Terraform Basics',
+          content: [
+            {
+              subtitle: 'Basic Configuration',
+              description: 'Terraform configuration files',
+              code: `# main.tf
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 4.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = "us-east-1"
+}
+
+resource "aws_instance" "web" {
+  ami           = "ami-0c55b159cbfafe1f0"
+  instance_type = "t2.micro"
+
+  tags = {
+    Name = "WebServer"
+  }
+}
+
+# Variables
+variable "instance_type" {
+  description = "EC2 instance type"
+  type        = string
+  default     = "t2.micro"
+}
+
+# Outputs
+output "instance_id" {
+  value = aws_instance.web.id
+}`,
+              language: 'hcl'
+            },
+            {
+              subtitle: 'Terraform Commands',
+              description: 'Common Terraform commands',
+              code: `# Initialize
+terraform init
+
+# Plan changes
+terraform plan
+
+# Apply changes
+terraform apply
+
+# Destroy infrastructure
+terraform destroy
+
+# Format code
+terraform fmt
+
+# Validate configuration
+terraform validate
+
+# Show state
+terraform show
+
+# Output values
+terraform output`,
+              language: 'bash'
+            }
+          ]
+        }
+      ]
+    },
+    'mysql-basics': {
+      id: 'mysql-basics',
+      title: 'MySQL',
+      category: 'MySQL',
+      categoryColor: 'bg-blue-500/10 text-blue-600 border-blue-500/20',
+      description: 'SQL queries, database design, indexing, and MySQL-specific features',
+      tags: ['Database', 'SQL', 'Queries', 'Indexing'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Intermediate',
+      views: 45200,
+      rating: 4.7,
+      sections: [
+        {
+          id: 'mysql-basics',
+          title: 'MySQL Basics',
+          content: [
+            {
+              subtitle: 'Database & Tables',
+              description: 'Create databases and tables',
+              code: `-- Create database
+CREATE DATABASE mydb;
+USE mydb;
+
+-- Create table
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    age INT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Insert data
+INSERT INTO users (name, email, age) 
+VALUES ('Alice', 'alice@example.com', 30);
+
+INSERT INTO users (name, email, age) 
+VALUES ('Bob', 'bob@example.com', 25),
+       ('Charlie', 'charlie@example.com', 35);
+
+-- Select data
+SELECT * FROM users;
+SELECT name, email FROM users WHERE age > 25;
+SELECT * FROM users ORDER BY age DESC;
+SELECT * FROM users LIMIT 10;`,
+              language: 'sql'
+            },
+            {
+              subtitle: 'Queries & Joins',
+              description: 'Advanced queries and joins',
+              code: `-- Update
+UPDATE users SET age = 31 WHERE id = 1;
+
+-- Delete
+DELETE FROM users WHERE id = 2;
+
+-- Join
+SELECT u.name, p.title 
+FROM users u
+INNER JOIN posts p ON u.id = p.user_id;
+
+-- Left join
+SELECT u.name, COUNT(p.id) as post_count
+FROM users u
+LEFT JOIN posts p ON u.id = p.user_id
+GROUP BY u.id;
+
+-- Aggregate functions
+SELECT COUNT(*) FROM users;
+SELECT AVG(age) FROM users;
+SELECT MAX(age) FROM users;
+SELECT MIN(age) FROM users;
+SELECT SUM(age) FROM users;`,
+              language: 'sql'
+            }
+          ]
+        }
+      ]
+    },
+    'postgresql-basics': {
+      id: 'postgresql-basics',
+      title: 'PostgreSQL',
+      category: 'PostgreSQL',
+      categoryColor: 'bg-blue-600/10 text-blue-700 border-blue-600/20',
+      description: 'Advanced SQL, JSONB operations, and PostgreSQL administration',
+      tags: ['Database', 'SQL', 'JSONB', 'Advanced'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Intermediate',
+      views: 32100,
+      rating: 4.8,
+      sections: [
+        {
+          id: 'postgresql-basics',
+          title: 'PostgreSQL Basics',
+          content: [
+            {
+              subtitle: 'PostgreSQL Features',
+              description: 'PostgreSQL-specific features',
+              code: `-- Create table
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    profile JSONB,
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- JSONB operations
+INSERT INTO users (name, email, profile) 
+VALUES ('Alice', 'alice@example.com', 
+        '{"age": 30, "city": "New York"}'::jsonb);
+
+-- Query JSONB
+SELECT name, profile->>'city' as city 
+FROM users 
+WHERE profile->>'age' > '25';
+
+-- Array type
+CREATE TABLE products (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100),
+    tags TEXT[]
+);
+
+INSERT INTO products (name, tags) 
+VALUES ('Product 1', ARRAY['tag1', 'tag2']);
+
+-- Full text search
+SELECT * FROM products 
+WHERE to_tsvector('english', name) @@ to_tsquery('english', 'product');`,
+              language: 'sql'
+            }
+          ]
+        }
+      ]
+    },
+    'mongodb-basics': {
+      id: 'mongodb-basics',
+      title: 'MongoDB',
+      category: 'MongoDB',
+      categoryColor: 'bg-green-500/10 text-green-600 border-green-500/20',
+      description: 'NoSQL document database, aggregation pipeline, and MongoDB queries',
+      tags: ['NoSQL', 'Document Database', 'Aggregation', 'Queries'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Intermediate',
+      views: 28900,
+      rating: 4.7,
+      sections: [
+        {
+          id: 'mongodb-basics',
+          title: 'MongoDB Basics',
+          content: [
+            {
+              subtitle: 'CRUD Operations',
+              description: 'Create, read, update, delete operations',
+              code: `// Create database and collection
+use mydb
+
+// Insert documents
+db.users.insertOne({
+  name: "Alice",
+  age: 30,
+  email: "alice@example.com"
+})
+
+db.users.insertMany([
+  { name: "Bob", age: 25, email: "bob@example.com" },
+  { name: "Charlie", age: 35, email: "charlie@example.com" }
+])
+
+// Find documents
+db.users.find()
+db.users.findOne({ name: "Alice" })
+db.users.find({ age: { $gte: 30 } })
+db.users.find({ age: { $gte: 25, $lte: 35 } })
+
+// Update
+db.users.updateOne(
+  { name: "Alice" },
+  { $set: { age: 31 } }
+)
+
+db.users.updateMany(
+  { age: { $lt: 30 } },
+  { $set: { status: "young" } }
+)
+
+// Delete
+db.users.deleteOne({ name: "Bob" })
+db.users.deleteMany({ age: { $gt: 40 } })`,
+              language: 'javascript'
+            },
+            {
+              subtitle: 'Aggregation Pipeline',
+              description: 'MongoDB aggregation framework',
+              code: `// Aggregation pipeline
+db.orders.aggregate([
+  // Match stage
+  { $match: { status: "completed" } },
+  
+  // Group stage
+  {
+    $group: {
+      _id: "$customer",
+      total: { $sum: "$amount" },
+      count: { $sum: 1 }
+    }
+  },
+  
+  // Sort stage
+  { $sort: { total: -1 } },
+  
+  // Limit stage
+  { $limit: 10 }
+])
+
+// Lookup (join)
+db.orders.aggregate([
+  {
+    $lookup: {
+      from: "customers",
+      localField: "customer_id",
+      foreignField: "_id",
+      as: "customer"
+    }
+  }
+])`,
+              language: 'javascript'
+            }
+          ]
+        }
+      ]
+    },
+    'redis-basics': {
+      id: 'redis-basics',
+      title: 'Redis',
+      category: 'Redis',
+      categoryColor: 'bg-red-500/10 text-red-600 border-red-500/20',
+      description: 'In-memory data structures, caching strategies, and Redis commands',
+      tags: ['Cache', 'In-Memory', 'Data Structures', 'Performance'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Intermediate',
+      views: 22100,
+      rating: 4.6,
+      sections: [
+        {
+          id: 'redis-basics',
+          title: 'Redis Basics',
+          content: [
+            {
+              subtitle: 'Basic Commands',
+              description: 'Redis string and key operations',
+              code: `# Strings
+SET key "value"
+GET key
+SETEX key 60 "value"  # Set with expiration
+TTL key  # Time to live
+
+# Lists
+LPUSH mylist "item1"
+RPUSH mylist "item2"
+LPOP mylist
+RPOP mylist
+LRANGE mylist 0 -1  # Get all items
+
+# Sets
+SADD myset "member1"
+SADD myset "member2"
+SMEMBERS myset
+SISMEMBER myset "member1"  # Check membership
+
+# Hashes
+HSET user:1 name "Alice"
+HSET user:1 age 30
+HGET user:1 name
+HGETALL user:1
+
+# Keys
+KEYS pattern
+DEL key
+EXISTS key
+EXPIRE key 60`,
+              language: 'bash'
+            },
+            {
+              subtitle: 'Advanced Data Structures',
+              description: 'Sorted sets and more',
+              code: `# Sorted Sets
+ZADD leaderboard 100 "player1"
+ZADD leaderboard 200 "player2"
+ZRANGE leaderboard 0 -1 WITHSCORES
+ZREVRANGE leaderboard 0 9  # Top 10
+
+# Pub/Sub
+PUBLISH channel "message"
+SUBSCRIBE channel
+
+# Transactions
+MULTI
+SET key1 "value1"
+SET key2 "value2"
+EXEC
+
+# Lua scripting
+EVAL "return redis.call('GET', KEYS[1])" 1 mykey`,
+              language: 'bash'
+            }
+          ]
+        }
+      ]
+    },
+    'neo4j-basics': {
+      id: 'neo4j-basics',
+      title: 'Neo4j',
+      category: 'Neo4j',
+      categoryColor: 'bg-blue-500/10 text-blue-600 border-blue-500/20',
+      description: 'Graph database queries, Cypher language, and relationship modeling',
+      tags: ['Graph Database', 'Cypher', 'Relationships', 'Graph'],
+      lastUpdated: '2026-01-10',
+      difficulty: 'Advanced',
+      views: 11200,
+      rating: 4.7,
+      sections: [
+        {
+          id: 'neo4j-basics',
+          title: 'Neo4j Basics',
+          content: [
+            {
+              subtitle: 'Cypher Queries',
+              description: 'Create nodes and relationships',
+              code: `// Create nodes
+CREATE (a:Person {name: "Alice", age: 30})
+CREATE (b:Person {name: "Bob", age: 25})
+
+// Create relationship
+MATCH (a:Person {name: "Alice"}), (b:Person {name: "Bob"})
+CREATE (a)-[:FRIENDS_WITH]->(b)
+
+// Query nodes
+MATCH (p:Person)
+RETURN p
+
+// Query with conditions
+MATCH (p:Person)
+WHERE p.age > 25
+RETURN p.name, p.age
+
+// Query relationships
+MATCH (a:Person)-[:FRIENDS_WITH]->(b:Person)
+RETURN a.name, b.name
+
+// Update
+MATCH (p:Person {name: "Alice"})
+SET p.age = 31
+
+// Delete
+MATCH (p:Person {name: "Bob"})
+DELETE p`,
+              language: 'cypher'
+            },
+            {
+              subtitle: 'Advanced Queries',
+              description: 'Complex graph queries',
+              code: `// Shortest path
+MATCH path = shortestPath(
+  (a:Person {name: "Alice"})-[*]-(b:Person {name: "Bob"})
+)
+RETURN path
+
+// Pattern matching
+MATCH (a:Person)-[:FRIENDS_WITH*2..3]-(b:Person)
+RETURN a, b
+
+// Aggregation
+MATCH (p:Person)
+RETURN p.name, count{(p)-[:FRIENDS_WITH]->()} as friend_count
+
+// Order and limit
+MATCH (p:Person)
+RETURN p.name, p.age
+ORDER BY p.age DESC
+LIMIT 10`,
+              language: 'cypher'
+            }
+          ]
+        }
+      ]
     }
   };
 
@@ -4989,27 +7924,6 @@ func main() {
                 </nav>
               </div>
 
-              {/* Quick Actions */}
-              <div className="bg-card border border-input rounded-lg p-4">
-                <h3 className="text-sm font-semibold text-foreground mb-3">Quick Actions</h3>
-                <div className="space-y-2">
-                  <button className="w-full flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground rounded transition-colors">
-                    <Icon name="Download" size={16} />
-                    Download PDF
-                  </button>
-                  <button className="w-full flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground rounded transition-colors">
-                    <Icon name="Share2" size={16} />
-                    Share
-                  </button>
-                  <button className="w-full flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground rounded transition-colors">
-                    <Icon name="Bookmark" size={16} />
-                    Bookmark
-                  </button>
-                </div>
-              </div>
-
-              {/* Related Sheets */}
-              <RelatedSheets currentCategory={sheet?.category} currentId={sheet?.id} />
             </div>
           </div>
         </div>
