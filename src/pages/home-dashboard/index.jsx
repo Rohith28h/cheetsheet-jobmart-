@@ -15,175 +15,150 @@ const HomeDashboard = () => {
       id: 1,
       name: "Python",
       description: "Comprehensive Python syntax, data structures, and common patterns for rapid development",
-      difficulty: "Beginner",
       isNew: false
     },
     {
       id: 2,
       name: "JavaScript & ES6",
       description: "Modern JavaScript features, async patterns, and essential DOM manipulation techniques",
-      difficulty: "Intermediate",
       isNew: false
     },
     {
       id: 3,
       name: "TypeScript",
       description: "Type annotations, interfaces, generics, and advanced TypeScript patterns",
-      difficulty: "Intermediate",
       isNew: true
     },
     {
       id: 4,
       name: "React & Hooks",
       description: "React components, hooks, state management, and performance optimization strategies",
-      difficulty: "Intermediate",
       isNew: false
     },
     {
       id: 5,
       name: "Node.js/Express",
       description: "Backend development with Node.js, Express routing, middleware, and API design",
-      difficulty: "Intermediate",
       isNew: false
     },
     {
       id: 6,
       name: "HTML & CSS3",
       description: "Semantic HTML5 elements, CSS Grid, Flexbox, and responsive design techniques",
-      difficulty: "Beginner",
       isNew: false
     },
     {
       id: 7,
       name: "HTML Canvas",
       description: "Canvas API for 2D graphics, animations, and interactive visualizations",
-      difficulty: "Advanced",
       isNew: false
     },
     {
       id: 8,
       name: "PHP & Laravel",
       description: "PHP fundamentals and Laravel framework for modern web application development",
-      difficulty: "Intermediate",
       isNew: false
     },
     {
       id: 9,
       name: "Java",
       description: "Java syntax, OOP principles, collections framework, and common design patterns",
-      difficulty: "Intermediate",
       isNew: false
     },
     {
       id: 10,
       name: "C",
       description: "C programming fundamentals, memory management, and system-level programming",
-      difficulty: "Advanced",
       isNew: false
     },
     {
       id: 11,
       name: "C++",
       description: "C++ features, STL containers, templates, and object-oriented programming concepts",
-      difficulty: "Advanced",
       isNew: false
     },
     {
       id: 12,
       name: "C#",
       description: "C# language features, .NET framework, LINQ, and async programming patterns",
-      difficulty: "Intermediate",
       isNew: false
     },
     {
       id: 13,
       name: "Go",
       description: "Go language syntax, concurrency patterns, and idiomatic Go programming practices",
-      difficulty: "Intermediate",
       isNew: true
     },
     {
       id: 14,
       name: "Rust",
       description: "Rust ownership model, borrowing, lifetimes, and safe systems programming",
-      difficulty: "Advanced",
       isNew: true
     },
     {
       id: 15,
       name: "Kotlin",
       description: "Kotlin syntax, null safety, coroutines, and Android development essentials",
-      difficulty: "Intermediate",
       isNew: false
     },
     {
       id: 16,
       name: "Swift",
       description: "Swift language features, optionals, protocols, and iOS development fundamentals",
-      difficulty: "Intermediate",
       isNew: false
     },
     {
       id: 17,
       name: "Bash",
       description: "Shell scripting, command-line utilities, and automation with Bash",
-      difficulty: "Beginner",
       isNew: false
     },
     {
       id: 18,
       name: "PowerShell",
       description: "PowerShell cmdlets, scripting, and Windows system administration",
-      difficulty: "Intermediate",
       isNew: false
     },
     {
       id: 19,
       name: "Markdown",
       description: "Markdown syntax for documentation, README files, and content formatting",
-      difficulty: "Beginner",
       isNew: false
     },
     {
       id: 20,
       name: "JSON",
       description: "JSON structure, parsing, and data interchange format best practices",
-      difficulty: "Beginner",
       isNew: false
     },
     {
       id: 21,
       name: "LaTeX",
       description: "LaTeX document preparation, mathematical typesetting, and academic writing",
-      difficulty: "Intermediate",
       isNew: false
     },
     {
       id: 22,
       name: "MATLAB",
       description: "MATLAB syntax, matrix operations, and scientific computing techniques",
-      difficulty: "Intermediate",
       isNew: false
     },
     {
       id: 23,
       name: "Sass",
       description: "Sass preprocessor features, mixins, functions, and CSS architecture",
-      difficulty: "Beginner",
       isNew: false
     },
     {
       id: 24,
       name: "jQuery",
       description: "jQuery selectors, DOM manipulation, AJAX, and common plugin patterns",
-      difficulty: "Beginner",
       isNew: false
     },
     {
       id: 25,
       name: "Ruby",
       description: "Ruby syntax, blocks, iterators, and object-oriented programming in Ruby",
-      difficulty: "Intermediate",
       isNew: false
     },
    
@@ -191,91 +166,78 @@ const HomeDashboard = () => {
       id: 27,
       name: "Flask",
       description: "Flask web framework, routing, templates, and RESTful API development",
-      difficulty: "Beginner",
       isNew: false
     },
     {
       id: 28,
       name: "Django",
       description: "Django framework, ORM, admin interface, and full-stack web development",
-      difficulty: "Intermediate",
       isNew: false
     },
     {
       id: 29,
       name: "FastAPI",
       description: "FastAPI framework, async endpoints, automatic documentation, and type hints",
-      difficulty: "Intermediate",
       isNew: true
     },
     {
       id: 30,
       name: "Selenium",
       description: "Web automation, browser testing, and element interaction with Selenium",
-      difficulty: "Intermediate",
       isNew: false
     },
     {
       id: 31,
       name: "Git",
       description: "Version control commands, branching strategies, and collaborative workflows",
-      difficulty: "Beginner",
       isNew: false
     },
     {
       id: 32,
       name: "Docker",
       description: "Container management, Dockerfile syntax, and Docker Compose orchestration",
-      difficulty: "Intermediate",
       isNew: false
     },
     {
       id: 33,
       name: "Kubernetes",
       description: "Container orchestration, pods, services, and Kubernetes cluster management",
-      difficulty: "Advanced",
       isNew: false
     },
     {
       id: 34,
       name: "Terraform",
       description: "Infrastructure as code, resource provisioning, and cloud automation",
-      difficulty: "Advanced",
       isNew: true
     },
     {
       id: 35,
       name: "MySQL",
       description: "SQL queries, database design, indexing, and MySQL-specific features",
-      difficulty: "Intermediate",
       isNew: false
     },
     {
       id: 36,
       name: "PostgreSQL",
       description: "Advanced SQL, JSONB operations, and PostgreSQL administration",
-      difficulty: "Intermediate",
       isNew: false
     },
     {
       id: 37,
       name: "MongoDB",
       description: "NoSQL document database, aggregation pipeline, and MongoDB queries",
-      difficulty: "Intermediate",
       isNew: false
     },
     {
       id: 38,
       name: "Redis",
       description: "In-memory data structures, caching strategies, and Redis commands",
-      difficulty: "Intermediate",
       isNew: false
     },
     {
       id: 39,
       name: "Neo4j",
       description: "Graph database queries, Cypher language, and relationship modeling",
-      difficulty: "Advanced",
       isNew: false
     }
   ];
@@ -367,7 +329,7 @@ const HomeDashboard = () => {
 
     if (selectedCategory !== 'all') {
       filtered = filtered?.filter(cat =>
-        cat?.difficulty?.toLowerCase() === selectedCategory?.toLowerCase()
+        cat?.name?.toLowerCase()?.includes(selectedCategory?.toLowerCase())
       );
     }
 
