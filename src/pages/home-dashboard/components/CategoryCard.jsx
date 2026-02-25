@@ -50,14 +50,6 @@ const CategoryCard = ({ category }) => {
     return iconMap?.[categoryName] || 'FileCode';
   };
 
-  const getDifficultyColor = (level) => {
-    const colors = {
-      'Beginner': 'bg-success/10 text-success border-success/20',
-      'Intermediate': 'bg-warning/10 text-warning border-warning/20',
-      'Advanced': 'bg-error/10 text-error border-error/20'
-    };
-    return colors?.[level] || colors?.['Beginner'];
-  };
 
   const getCategoryRoute = (categoryName) => {
     const routeMap = {
@@ -141,17 +133,6 @@ const CategoryCard = ({ category }) => {
             <h3 className="text-base md:text-lg font-semibold text-foreground line-clamp-1">
               {category?.name}
             </h3>
-            {category?.difficulty && (
-              <span className={`
-                px-2 py-0.5
-                text-xs font-medium
-                border rounded
-                whitespace-nowrap
-                ${getDifficultyColor(category?.difficulty)}
-              `}>
-                {category?.difficulty}
-              </span>
-            )}
           </div>
 
           <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
